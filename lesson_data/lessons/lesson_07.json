@@ -1,0 +1,133 @@
+{
+  "lesson": 7,
+  "title": "Uses of estar",
+  "grammar_topics": [
+    "Estar conjugation: estoy, estás, está, estamos, están (usted está, ustedes están)",
+    "Location of anything (people, places, things) takes estar; exception: location of events takes ser (La fiesta es en mi casa)",
+    "Moods and physical state: Estoy muy bien, estoy enfermo(a), estoy mejor, estoy peor; do not say estoy bueno (means 'I am hot'); estoy feliz vs soy feliz",
+    "State or condition of things: La sopa está fría vs La sopa es fría",
+    "Result of an action: estoy sentado(a), estás parado(a)/de pie, está muerta, estoy vivo(a)",
+    "Color resulting from change: El cielo está gris porque está nublado; Los plátanos están negros porque están pasados",
+    "General statements use ser (Los tacos son deliciosos); particular items use estar (Estos tacos están riquísimos; Esta taza de té está buenísima)",
+    "Demonstrative adjectives: este/esta/estos/estas, ese/esa/esos/esas, aquel/aquella/aquellos/aquellas; neuter esto/eso/aquello",
+    "Idioms with estar: estar de vacaciones, de acuerdo con, atrasado, enamorado de, harto de, formado (in line), a solas, seguro de, equivocado; llegar a tiempo",
+    "Date/season with estar as idiom: Hoy estamos a 11 de enero; Ahora estamos en invierno (vs Hoy es 11 de enero with ser)",
+    "Preview of present progressive: ¿Qué estás bebiendo? Estoy bebiendo té. ¿Qué estás haciendo ahora?",
+    "Ser vs estar review table: inherent qualities vs moods, origin vs location, time/date vs 'estamos a', possession, profession, general vs particular judgments, impersonal expressions"
+  ],
+  "target_structures": [
+    "¿Dónde estás? Estoy aquí. Estoy en la clase de español.",
+    "¿Dónde está Chile? Chile está en Sudamérica. España está en Europa.",
+    "¿Dónde es la fiesta? La fiesta es en mi casa.",
+    "¿Cómo estás? Estoy muy bien, gracias.",
+    "¿Estás de buen humor o de mal humor? Ella está de buen humor. Ellos están tristes.",
+    "¿Estás sentado(a) o parado(a)?",
+    "La sopa está fría. Este té está delicioso. La película 'Roma' está buenísima.",
+    "Estos tacos al pastor están riquísimos. Las películas de Cuarón son buenas.",
+    "¿Cuándo vas a estar de vacaciones? Voy a estar de vacaciones en ___. ¿A dónde vas a ir? Voy a ir a ___.",
+    "¿Estás siempre de acuerdo con tu mejor amigo(a)?",
+    "¿Llegas a tiempo a tus citas?",
+    "¿Estás atrasado(a) en algún proyecto? ¿Estás enamorado(a) de alguien? No te incumbe.",
+    "¿De qué estás harto(a)? Estoy harto(a) de ___.",
+    "¿Te gusta estar formado(a) en el supermercado? ¿Te gusta estar a solas?",
+    "¿Siempre estás seguro(a) de tus decisiones? ¿Estás equivocado(a)?",
+    "¿Qué estás bebiendo? Estoy bebiendo té y agua. ¿Qué estás haciendo ahora?"
+  ],
+  "vocabulary": [
+    {"es": "aquí", "en": "here", "theme": "location"},
+    {"es": "en la regadera / en la ducha", "en": "in the shower", "theme": "location"},
+    {"es": "la clase de español", "en": "Spanish class", "theme": "location"},
+    {"es": "Sudamérica", "en": "South America", "theme": "location"},
+    {"es": "Centroamérica", "en": "Central America", "theme": "location"},
+    {"es": "Europa", "en": "Europe", "theme": "location"},
+    {"es": "Asia", "en": "Asia", "theme": "location"},
+    {"es": "en el centro de Texas", "en": "in central Texas", "theme": "location"},
+    {"es": "la alacena", "en": "pantry", "theme": "house"},
+    {"es": "la salsa picante", "en": "hot sauce", "theme": "food"},
+    {"es": "muy bien, gracias", "en": "very well, thanks", "theme": "feelings"},
+    {"es": "mejor / peor", "en": "better / worse", "theme": "feelings"},
+    {"es": "enfermo(a)", "en": "sick", "theme": "feelings"},
+    {"es": "de buen humor / de mal humor", "en": "in a good mood / bad mood", "theme": "feelings"},
+    {"es": "triste", "en": "sad", "theme": "feelings"},
+    {"es": "feliz", "en": "happy", "theme": "feelings"},
+    {"es": "ansioso(a)", "en": "anxious", "theme": "feelings"},
+    {"es": "tranquilo(a)", "en": "calm", "theme": "feelings"},
+    {"es": "sentado(a)", "en": "seated", "theme": "state"},
+    {"es": "parado(a) / de pie", "en": "standing", "theme": "state"},
+    {"es": "muerto(a) / vivo(a)", "en": "dead / alive", "theme": "state"},
+    {"es": "frío(a)", "en": "cold", "theme": "state"},
+    {"es": "nublado", "en": "cloudy", "theme": "weather"},
+    {"es": "amarillo / negro / gris", "en": "yellow / black / gray", "theme": "colors"},
+    {"es": "los plátanos", "en": "bananas", "theme": "food"},
+    {"es": "delicioso(a)", "en": "delicious", "theme": "food"},
+    {"es": "riquísimo(a)", "en": "super tasty", "theme": "food"},
+    {"es": "buenísimo(a)", "en": "very good", "theme": "food"},
+    {"es": "la sopa", "en": "soup", "theme": "food"},
+    {"es": "los tacos al pastor", "en": "al pastor tacos", "theme": "food"},
+    {"es": "el té", "en": "tea", "theme": "food"},
+    {"es": "la taza", "en": "cup (mug)", "theme": "food"},
+    {"es": "el salmón", "en": "salmon", "theme": "food"},
+    {"es": "este / esta / estos / estas", "en": "this / these", "theme": "demonstratives"},
+    {"es": "ese / esa / esos / esas", "en": "that / those", "theme": "demonstratives"},
+    {"es": "aquel / aquella / aquellos / aquellas", "en": "that / those over there", "theme": "demonstratives"},
+    {"es": "esto / eso / aquello", "en": "this / that (neuter)", "theme": "demonstratives"},
+    {"es": "estar de vacaciones", "en": "to be on vacation", "theme": "estar idioms"},
+    {"es": "estar de acuerdo con", "en": "to agree with", "theme": "estar idioms"},
+    {"es": "llegar a tiempo", "en": "to be on time", "theme": "estar idioms"},
+    {"es": "estar atrasado(a)", "en": "to be behind", "theme": "estar idioms"},
+    {"es": "estar enamorado(a) de", "en": "to be in love with", "theme": "estar idioms"},
+    {"es": "estar harto(a) de", "en": "to be fed up with", "theme": "estar idioms"},
+    {"es": "estar formado(a)", "en": "to be in line", "theme": "estar idioms"},
+    {"es": "estar a solas", "en": "to be alone", "theme": "estar idioms"},
+    {"es": "estar seguro(a) de", "en": "to be sure about", "theme": "estar idioms"},
+    {"es": "estar equivocado(a)", "en": "to be wrong", "theme": "estar idioms"},
+    {"es": "la cita", "en": "appointment", "theme": "time"},
+    {"es": "siempre", "en": "always", "theme": "time"},
+    {"es": "la renta", "en": "rent", "theme": "money"},
+    {"es": "el juguete", "en": "toy", "theme": "things"},
+    {"es": "los zapatos", "en": "shoes", "theme": "things"},
+    {"es": "la bebé", "en": "baby (girl)", "theme": "people"},
+    {"es": "la gatita", "en": "kitten, cat (female)", "theme": "animals"},
+    {"es": "el entrenador / la mesera", "en": "trainer / waitress", "theme": "jobs"},
+    {"es": "beber / bebiendo", "en": "to drink / drinking", "theme": "present progressive"},
+    {"es": "hacer / haciendo", "en": "to do / doing", "theme": "present progressive"},
+    {"es": "la ciudad", "en": "city", "theme": "places"},
+    {"es": "la capital", "en": "capital", "theme": "places"},
+    {"es": "en venta", "en": "for sale", "theme": "house"},
+    {"es": "bello(a) / precioso(a)", "en": "beautiful", "theme": "descriptive"}
+  ],
+  "sample_dialogues": [
+    {
+      "title": "Where are you and how are you",
+      "source": "Lesson 7 sections 7.2-7.3",
+      "turns": [
+        {"speaker": "Tutor", "es": "¿Dónde estás?"},
+        {"speaker": "Student", "es": "Estoy aquí, en la clase de español."},
+        {"speaker": "Tutor", "es": "¿Cómo estás?"},
+        {"speaker": "Student", "es": "Estoy muy bien, gracias."}
+      ]
+    },
+    {
+      "title": "Vacation idiom",
+      "source": "Lesson 7 section 7.9 question 1",
+      "turns": [
+        {"speaker": "Tutor", "es": "¿Cuándo vas a estar de vacaciones?"},
+        {"speaker": "Student", "es": "Voy a estar de vacaciones en julio."},
+        {"speaker": "Tutor", "es": "¿A dónde vas a ir?"},
+        {"speaker": "Student", "es": "Voy a ir a México. ¿Y tú?"}
+      ]
+    },
+    {
+      "title": "What are you drinking",
+      "source": "Lesson 7 progressive preview",
+      "turns": [
+        {"speaker": "Tutor", "es": "¿Qué estás bebiendo?"},
+        {"speaker": "Student", "es": "Estoy bebiendo té y agua. ¿Y tú?"}
+      ]
+    }
+  ],
+  "source_files": [
+    "Lesson 7/Lesson 7_ESTAR_NUEVA.pdf"
+  ],
+  "coverage_notes": "Lesson 7 has no separate Guia, Dialogo or Ejercicios PDF. The lesson itself is short (6 pages) so coverage is high. The review exercise (7.11) is a fill-in-the-blank with ser/estar and its blanks do not extract. Dialogue answers are templates built from question frames. Lesson 7 is where ir a + infinitive (voy a estar, voy a ir) first appears in conversation, though it is not formally taught until lesson 11 (easy future)."
+}

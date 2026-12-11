@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spanish Tutor</title>
+  <style>
+    :root {
+      --bg: #192ae2f6;
+      --surface: #171e26;
+      --surface-2: #32301f;
+      --border: #2c3744;
+      --text: #e6edf3;
+      --muted: #dee2e8;
+      --accent: #192ae2f6;
+      --green: #aa3ec2;
+      --amber: #e03079;
+      --purple: #77d8ed;
+      --red: #d9534f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(135deg, var(--bg) 0%, #7a2a9a 100%) fixed;
+      color: var(--text);
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    /* Picture panel: the image has a near-white background, so the card matches it. */
+    .card.art { background: #fafcff; padding: 0; overflow: hidden; width: 50%; align-self: center; }
+    .art img { display: block; width: 100%; height: auto; }
+    h1 { font-size: 2.7rem; font-weight: 600; text-align: center; }
+    .subtitle { color: var(--muted); font-size: 0.85rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    /* State panel */
+    .state-panel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-left: 5px solid var(--border);
+    }
+    .state-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--border); flex: none;
+    }
+    .state-title { font-size: 1.1rem; font-weight: 600; }
+    .state-help { color: var(--muted); font-size: 0.85rem; }
+    .state-panel.listening { border-left-color: var(--green); }
+    .state-panel.listening .state-dot { background: var(--green); animation: pulse 1.6s ease-in-out infinite; }
+    .state-panel.held { border-left-color: var(--amber); }
+    .state-panel.held .state-dot { background: var(--amber); }
+    .state-panel.thinking { border-left-color: var(--accent); }
+    .state-panel.thinking .state-dot { background: var(--accent); animation: pulse 0.8s ease-in-out infinite; }
+    .state-panel.speaking { border-left-color: var(--purple); }
+    .state-panel.speaking .state-dot { background: var(--purple); animation: pulse 1.2s ease-in-out infinite; }
+    .state-panel.error { border-left-color: var(--red); }
+    .state-panel.error .state-dot { background: var(--red); }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 10px; }
+    .controls-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      font: inherit;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--muted); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .btn-primary:hover:not(:disabled) { border-color: #fff; }
+    .btn-end { border-color: var(--red); color: var(--red); }
+    .btn-mute.on { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-hold {
+      flex: 1 1 100%;
+      padding: 16px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .btn-hold small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+    .btn-hold.active { background: var(--amber); color: #1a1405; }
+    .btn-hold.active small { color: #3a2e0a; }
+    .tip { color: var(--muted); font-size: 0.8rem; }
+
+    /* Transcript */
+    .transcript-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .transcript-head span { font-weight: 600; font-size: 0.95rem; }
+    .link-btn {
+      background: none; border: none; color: var(--muted);
+      font: inherit; font-size: 0.8rem; cursor: pointer; text-decoration: underline;
+    }
+    .link-btn:hover { color: var(--text); }
+    .transcript {
+      height: 340px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 4px 2px;
+    }
+    .empty { color: var(--muted); text-align: center; margin: auto; font-size: 0.9rem; }
+    .message { max-width: 85%; padding: 9px 12px; border-radius: 10px; }
+    .message.user { align-self: flex-end; background: #1d3a5c; }
+    .message.user.interim { opacity: 0.75; font-style: italic; }
+    .message.tutor { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
+    .meta { font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; }
+    .gloss-btn {
+      margin-top: 6px; background: none; border: none; padding: 0;
+      color: var(--accent); font: inherit; font-size: 0.78rem; cursor: pointer;
+    }
+    .gloss {
+      margin-top: 4px; font-size: 0.85rem; color: var(--muted);
+      border-top: 1px dashed var(--border); padding-top: 4px;
+    }
+    .hidden { display: none; }
+
+    /* Summary */
+    .summary-head { font-weight: 600; font-size: 1.05rem; margin-bottom: 8px; }
+    .summary-block { margin-top: 14px; }
+    .summary-block h3 { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .summary-block p { margin-bottom: 4px; }
+    .correction { margin-bottom: 10px; padding-left: 10px; border-left: 3px solid var(--border); }
+    .correction .said { text-decoration: line-through; color: var(--muted); }
+    .correction .better { font-weight: 600; }
+    .correction .why { font-size: 0.85rem; color: var(--muted); }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Spanish Tutor</h1>
+  
+    </header>
+
+    <section class="card art">
+      <img src="/spanish_tutor.png" alt="A friendly robot tutor and a learner practising Spanish together">
+    </section>
+
+    <section id="statePanel" class="card state-panel">
+      <div class="state-dot"></div>
+      <div>
+        <div id="stateTitle" class="state-title">Not Connected</div>
+        <div id="stateHelp" class="state-help">Practice spoken Spanish. Use headphones!! Press Start Chat to begin a conversation.</div>
+      </div>
+    </section>
+
+    <section class="card controls">
+      <div class="controls-row">
+        <button id="btnStart" class="btn btn-primary">Start Chat</button>
+        <button id="btnEnd" class="btn btn-end" disabled>End and get summary</button>
+        <button id="btnMute" class="btn btn-mute" disabled>Mute microphone</button>
+      </div>
+      <button id="btnHold" class="btn btn-hold" disabled>
+        <span id="holdLabel">I need a moment to think</span>
+        <small id="holdHint">Estoy pensando &middot; the tutor waits until you press again</small>
+      </button>
+      <p class="tip">You can also say "un momento" on its own.</p>
+    </section>
+
+    <section class="card">
+      <div class="transcript-head">
+        <span>Conversation</span>
+        <button id="btnClear" class="link-btn">Clear</button>
+      </div>
+      <div id="transcript" class="transcript">
+        <div id="empty" class="empty">Press Start Chat and speak in Spanish. Your words and the tutor's will appear here.</div>
+      </div>
+    </section>
+
+    <section id="summary" class="card hidden">
+      <div class="summary-head">Conversation Summary</div>
+      <div id="summaryBody"></div>
+    </section>
+  </div>
+
+  <audio id="remoteAudio" autoplay playsinline></audio>
+
+  <script>
+    const STATE_TEXT = {
+      idle:         ['Not connected', 'Press Start to begin a conversation.', ''],
+      connecting:   ['Connecting...', 'Setting up the microphone and the tutor.', 'thinking'],
+      waiting:      ['Waiting for the tutor...', 'The tutor is joining the room.', 'thinking'],
+      listening:    ['Your turn', 'Speak in Spanish. Pauses are fine; the tutor waits.', 'listening'],
+      held:         ['Holding for you', 'Take your time. Press the button again or say "listo" when you are done.', 'held'],
+      thinking:     ['Tutor is thinking', 'A reply is on the way.', 'thinking'],
+      speaking:     ['Tutor is speaking', 'You can interrupt by speaking.', 'speaking'],
+      summarizing:  ['Preparing your summary...', 'This takes a few seconds.', 'thinking'],
+    };
+
+    let room = null;
+    let isMuted = false;
+    let isHeld = false;
+    let interimBubble = null;
+
+    const $ = (id) => document.getElementById(id);
+    const statePanel = $('statePanel');
+    const btnStart = $('btnStart');
+    const btnEnd = $('btnEnd');
+    const btnMute = $('btnMute');
+    const btnHold = $('btnHold');
+    const transcript = $('transcript');
+
+    // ---- State display --------------------------------------------------
+    function showState(key) {
+      const [title, help, cls] = STATE_TEXT[key];
+      $('stateTitle').textContent = title;
+      $('stateHelp').textContent = help;
+      statePanel.className = 'card state-panel ' + cls;
+    }
+
+    function showError(message) {
+      $('stateTitle').textContent = 'Something went wrong';
+      $('stateHelp').textContent = message;
+      statePanel.className = 'card state-panel error';
+    }
+
+    function setHeld(active) {
+      isHeld = active;
+      btnHold.classList.toggle('active', active);
+      $('holdLabel').textContent = active ? 'I am done, continue' : 'I need a moment to think';
+      $('holdHint').textContent = active
+        ? 'Listo \u00b7 the tutor will answer what you said'
+        : 'Estoy pensando \u00b7 the tutor waits until you press again';
+    }
+
+    function isAgent(p) {
+      return !!p && (p.isAgent || (p.identity || '').includes('agent'));
+    }
+
+    function handleState(state) {
+      if (state === 'held') { setHeld(true); showState('held'); return; }
+      setHeld(false);
+      if (state === 'listening' || state === 'thinking' || state === 'speaking') showState(state);
+      else if (state === 'idle') showState('listening');
+      else if (state === 'initializing') showState('waiting');
+    }
+
+    // ---- Transcript -----------------------------------------------------
+    function makeBubble(role, label) {
+      const div = document.createElement('div');
+      div.className = 'message ' + role;
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = label;
+      const body = document.createElement('div');
+      body.className = 'body';
+      div.append(meta, body);
+      return div;
+    }
+
+    // English translation of a tutor line: requested as soon as the line appears, shown on tap.
+    const glossLines = new Map();
+    let glossCounter = 0;
+
+    function addGloss(bubble, spanish) {
+      const id = 'g' + (++glossCounter);
+      const btn = document.createElement('button');
+      btn.className = 'gloss-btn';
+      btn.textContent = 'Show English';
+      const line = document.createElement('div');
+      line.className = 'gloss hidden';
+      line.textContent = 'Translating...';
+      btn.addEventListener('click', () => {
+        const show = line.classList.toggle('hidden') === false;
+        btn.textContent = show ? 'Hide English' : 'Show English';
+      });
+      bubble.append(btn, line);
+      glossLines.set(id, line);
+      sendControl({ action: 'translate', id, text: spanish });
+    }
+
+    function setGloss(id, english) {
+      const line = glossLines.get(id);
+      if (line) line.textContent = english || 'Translation not available.';
+    }
+
+    // ---- End-of-conversation summary -------------------------------------
+    let summarizing = false;
+    let summaryWaiter = null;
+
+    function waitForSummary(ms) {
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => { summaryWaiter = null; resolve(null); }, ms);
+        summaryWaiter = (msg) => { clearTimeout(timer); summaryWaiter = null; resolve(msg); };
+      });
+    }
+
+    function summarySection(title, items, render) {
+      if (!items || !items.length) return null;
+      const wrap = document.createElement('div');
+      wrap.className = 'summary-block';
+      const h = document.createElement('h3');
+      h.textContent = title;
+      wrap.appendChild(h);
+      items.forEach((item) => wrap.appendChild(render(item)));
+      return wrap;
+    }
+
+    function textItem(text) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      return p;
+    }
+
+    function showSummary(msg) {
+      const box = $('summaryBody');
+      box.replaceChildren();
+      const s = msg && msg.summary;
+      if (!s) {
+        box.appendChild(textItem('The summary could not be made this time. Your conversation is still in the box above.'));
+      } else {
+        box.appendChild(textItem(s.overview));
+        const parts = [
+          summarySection('Corrections', s.corrections, (c) => {
+            const d = document.createElement('div');
+            d.className = 'correction';
+            const said = document.createElement('div');
+            said.className = 'said';
+            said.textContent = c.you_said;
+            const better = document.createElement('div');
+            better.className = 'better';
+            better.textContent = c.better;
+            const why = document.createElement('div');
+            why.className = 'why';
+            why.textContent = c.why;
+            d.append(said, better, why);
+            return d;
+          }),
+          summarySection('Grammar tips', s.grammar_tips, textItem),
+          summarySection('What went well', s.went_well, textItem),
+        ];
+        parts.forEach((p) => { if (p) box.appendChild(p); });
+      }
+      $('summary').classList.remove('hidden');
+      $('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function addMessage(role, text, interim) {
+      const empty = $('empty');
+      if (empty) empty.remove();
+
+      if (role === 'user' && interim) {
+        if (!interimBubble) {
+          interimBubble = makeBubble('user interim', 'You (speaking...)');
+          transcript.appendChild(interimBubble);
+        }
+        interimBubble.querySelector('.body').textContent = text;
+        transcript.scrollTop = transcript.scrollHeight;
+        return;
+      }
+      if (role === 'user' && interimBubble) {
+        interimBubble.remove();
+        interimBubble = null;
+      }
+      const bubble = makeBubble(role, role === 'user' ? 'You' : 'Tutor');
+      bubble.querySelector('.body').textContent = text;
+      if (role === 'tutor') addGloss(bubble, text);
+      transcript.appendChild(bubble);
+      transcript.scrollTop = transcript.scrollHeight;
+    }
+
+    $('btnClear').addEventListener('click', () => {
+      transcript.innerHTML = '<div id="empty" class="empty">Conversation cleared.</div>';
+      interimBubble = null;
+    });
+
+    // ---- Data channel ---------------------------------------------------
+    async function sendControl(obj) {
+      if (!room || !room.localParticipant) return;
+      try {
+        await room.localParticipant.publishData(
+          new TextEncoder().encode(JSON.stringify(obj)),
+          { reliable: true, topic: 'tutor_control' },
+        );
+      } catch (err) {
+        console.error('Failed to send control message:', err);
+      }
+    }
+
+    async function toggleHold() {
+      if (!room) return;
+      const target = !isHeld;
+      setHeld(target);
+      showState(target ? 'held' : 'listening');
+      await sendControl({ action: 'set_hold', hold: target });
+    }
+
+    // ---- Session --------------------------------------------------------
+    function setConnected(connected) {
+      btnStart.disabled = connected;
+      btnEnd.disabled = !connected;
+      btnHold.disabled = !connected;
+      btnMute.disabled = !connected;
+    }
+
+    async function startSession() {
+      btnStart.disabled = true;
+      $('summary').classList.add('hidden');
+      showState('connecting');
+      try {
+        const res = await fetch('/api/token');
+        if (!res.ok) throw new Error('Could not get a token (HTTP ' + res.status + ').');
+        const { token, url } = await res.json();
+
+        room = new LivekitClient.Room({
+          adaptiveStream: true,
+          dynacast: true,
+          audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        });
+        room.on(LivekitClient.RoomEvent.TrackSubscribed, (track) => {
+          if (track.kind === LivekitClient.Track.Kind.Audio) track.attach($('remoteAudio'));
+        });
+
+        room.on(LivekitClient.RoomEvent.TranscriptionReceived, (segments, participant) => {
+          const agent = isAgent(participant);
+          for (const seg of segments) {
+            if (seg.final) addMessage(agent ? 'tutor' : 'user', seg.text, false);
+            else if (!agent) addMessage('user', seg.text, true);
+          }
+        });
+
+        room.on(LivekitClient.RoomEvent.DataReceived, (payload, participant, kind, topic) => {
+          if (topic !== 'tutor_state' && topic !== 'tutor_gloss' && topic !== 'tutor_summary') return;
+          try {
+            const msg = JSON.parse(new TextDecoder().decode(payload));
+            if (topic === 'tutor_state') { if (msg.state && !summarizing) handleState(msg.state); }
+            else if (topic === 'tutor_gloss') setGloss(msg.id, msg.english);
+            else if (summaryWaiter) summaryWaiter(msg);
+          } catch (e) {
+            console.warn('Bad ' + topic + ' payload:', e);
+          }
+        });
+
+        // Backup source of agent state; ignored while the user is holding.
+        room.on(LivekitClient.RoomEvent.ParticipantAttributesChanged, (attrs, participant) => {
+          if (isAgent(participant) && attrs['lk.agent_state'] && !isHeld) handleState(attrs['lk.agent_state']);
+        });
+
+        room.on(LivekitClient.RoomEvent.Disconnected, () => {
+          room = null;
+          summarizing = false;
+          if (summaryWaiter) summaryWaiter(null);
+          setConnected(false);
+          setHeld(false);
+          isMuted = false;
+          btnMute.textContent = 'Mute microphone';
+          btnMute.classList.remove('on');
+          showState('idle');
+        });
+
+        await room.connect(url, token);
+        await room.localParticipant.setMicrophoneEnabled(true, {
+          echoCancellation: true, noiseSuppression: true, autoGainControl: true,
+        });
+
+        setConnected(true);
+        setHeld(false);
+        showState('waiting');
+      } catch (err) {
+        console.error('Session start error:', err);
+        if (room) { try { await room.disconnect(); } catch (_) {} room = null; }
+        setConnected(false);
+        showError(err.message || String(err));
+      }
+    }
+
+    // End asks the tutor for the summary, shows it, then disconnects.
+    async function endSession() {
+      if (!room || summarizing) return;
+      const r = room;
+      const agentHere = [...r.remoteParticipants.values()].some(isAgent);
+      if (agentHere) {
+        summarizing = true;
+        setHeld(false);
+        btnEnd.disabled = true;
+        btnHold.disabled = true;
+        btnMute.disabled = true;
+        try { await r.localParticipant.setMicrophoneEnabled(false); } catch (_) {}
+        showState('summarizing');
+        await sendControl({ action: 'end_session' });
+        const msg = await waitForSummary(30000);
+        summarizing = false;
+        showSummary(msg);
+      }
+      await r.disconnect();
+    }
+
+    async function toggleMute() {
+      if (!room) return;
+      isMuted = !isMuted;
+      await room.localParticipant.setMicrophoneEnabled(!isMuted);
+      btnMute.textContent = isMuted ? 'Unmute microphone' : 'Mute microphone';
+      btnMute.classList.toggle('on', isMuted);
+    }
+
+    btnStart.addEventListener('click', startSession);
+    btnEnd.addEventListener('click', endSession);
+    btnMute.addEventListener('click', toggleMute);
+    btnHold.addEventListener('click', toggleHold);
+
+    showState('idle');
+  </script>
+</body>
+</html>
