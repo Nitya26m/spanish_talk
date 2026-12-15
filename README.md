@@ -138,16 +138,3 @@ Not done yet:
 
 Details, measurements and open items are in [`spanish-tutor-plan.md`](spanish-tutor-plan.md).
 
-## What is not in the repository
-
-Kept out on purpose, and listed in `.gitignore`:
-
-- `.env` files with your API keys
-- `spanish class reference/` and `lesson_data/raw/`, the class PDFs and text, which are not mine to republish
-- Virtual environments and the recorded spike audio
-
-If you move to a new machine, copy your API keys and the class material across yourself.
-
-## Security note
-
-The token endpoint (`/api/token`) hands out LiveKit tokens to anyone who can reach the server, and the server listens on all network interfaces. That is fine on a home network. Do not put it on the open internet without adding access control, because anyone could then run sessions on your API keys.
